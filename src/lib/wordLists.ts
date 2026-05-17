@@ -1,0 +1,103 @@
+const COMMON_WORDS = [
+  "the", "be", "to", "of", "and", "a", "in", "that", "have", "I", "it", "for", "not", "on", "with",
+  "he", "as", "you", "do", "at", "this", "but", "his", "by", "from", "they", "we", "say", "her",
+  "she", "or", "an", "will", "my", "one", "all", "would", "there", "their", "what", "so", "up",
+  "out", "if", "about", "who", "get", "which", "go", "me", "when", "make", "can", "like", "time",
+  "no", "just", "him", "know", "take", "people", "into", "year", "your", "good", "some", "could",
+  "them", "see", "other", "than", "then", "now", "look", "only", "come", "its", "over", "think",
+  "also", "back", "after", "use", "two", "how", "our", "work", "first", "well", "way", "even",
+  "new", "want", "because", "any", "these", "give", "day", "most", "us", "is", "are", "was",
+  "were", "been", "has", "had", "did", "does", "doing", "done", "being", "am", "were", "being",
+  "program", "computer", "software", "development", "application", "system", "data", "user",
+  "interface", "design", "function", "class", "object", "method", "variable", "code",
+  "algorithm", "database", "network", "server", "client", "web", "page", "site", "browser",
+  "keyboard", "typing", "speed", "accuracy", "practice", "skill", "improve", "learn", "test",
+  "challenge", "performance", "result", "score", "record", "track", "progress", "goal",
+  "achieve", "success", "effort", "focus", "concentration", "mind", "thought", "idea",
+  "create", "build", "develop", "write", "read", "understand", "remember", "forget",
+  "important", "necessary", "possible", "impossible", "available", "different", "similar",
+  "common", "rare", "special", "general", "specific", "particular", "certain", "sure",
+  "uncertain", "clear", "obvious", "hidden", "visible", "invisible", "open", "close",
+  "begin", "start", "end", "finish", "complete", "partial", "whole", "half", "full",
+  "empty", "large", "small", "big", "tiny", "huge", "little", "much", "many", "few",
+  "several", "various", "multiple", "single", "double", "triple", "simple", "complex",
+  "easy", "difficult", "hard", "soft", "strong", "weak", "powerful", "fragile", "fast",
+  "slow", "quick", "rapid", "gradual", "sudden", "smooth", "rough", "sharp", "blunt",
+  "bright", "dark", "light", "heavy", "deep", "shallow", "high", "low", "tall", "short",
+  "long", "brief", "wide", "narrow", "thick", "thin", "fat", "slim", "rich", "poor",
+  "wealthy", "expensive", "cheap", "free", "costly", "valuable", "worthless", "useful",
+  "useless", "helpful", "harmful", "safe", "dangerous", "risky", "secure", "vulnerable",
+  "protected", "exposed", "private", "public", "personal", "professional", "formal",
+  "informal", "official", "unofficial", "direct", "indirect", "straight", "curved",
+  "flat", "round", "square", "sharp", "dull", "fresh", "stale", "new", "old", "ancient",
+  "modern", "current", "past", "future", "present", "previous", "next", "following",
+  "preceding", "early", "late", "soon", "now", "then", "before", "after", "during",
+  "while", "meanwhile", "sometimes", "always", "never", "often", "rarely", "usually",
+  "normally", "typically", "generally", "specifically", "exactly", "precisely",
+  "approximately", "roughly", "clearly", "obviously", "apparently", "seemingly",
+  "actually", "really", "truly", "genuinely", "literally", "figuratively", "seriously",
+  "casually", "formally", "officially", "personally", "subjectively", "objectively",
+  "correctly", "incorrectly", "properly", "improperly", "appropriately", "inappropriately",
+  "effectively", "ineffectively", "efficiently", "inefficiently", "successfully",
+  "unsuccessfully", "easily", "difficultly", "quickly", "slowly", "carefully",
+  "carelessly", "thoroughly", "partially", "completely", "totally", "absolutely",
+  "relatively", "comparatively", "extremely", "moderately", "slightly", "barely",
+  "hardly", "scarcely", "nearly", "almost", "practically", "virtually", "essentially",
+  "basically", "fundamentally", "primarily", "mainly", "mostly", "largely", "partly",
+  "entirely", "wholly", "fully", "perfectly", "imperfectly", "exactly", "directly",
+  "indirectly", "closely", "loosely", "tightly", "firmly", "gently", "softly",
+  "quietly", "silently", "loudly", "noisily", "peacefully", "violently", "aggressively",
+  "passively", "actively", "passively", "automatically", "manually", "naturally",
+  "artificially", "organically", "synthetically", "physically", "mentally", "emotionally",
+  "intellectually", "spiritually", "socially", "individually", "collectively",
+  "separately", "together", "alone", "only", "merely", "just", "simply", "purely",
+  "entirely", "exclusively", "inclusively", "additionally", "furthermore", "moreover",
+  "however", "nevertheless", "nonetheless", "otherwise", "instead", "alternatively",
+  "consequently", "therefore", "thus", "hence", "accordingly", "subsequently",
+  "eventually", "finally", "ultimately", "initially", "originally", "previously",
+  "formerly", "latterly", "recently", "currently", "presently", "instantly",
+  "immediately", "directly", "promptly", "quickly", "rapidly", "swiftly", "slowly",
+  "gradually", "steadily", "continuously", "constantly", "consistently", "regularly",
+  "frequently", "infrequently", "occasionally", "periodically", "temporarily",
+  "permanently", "briefly", "momentarily", "instantaneously", "simultaneously",
+  "concurrently", "sequentially", "consecutively", "respectively", "particularly",
+  "especially", "notably", "remarkably", "strikingly", "surprisingly", "amazingly",
+  "astonishingly", "incredibly", "extraordinarily", "exceptionally", "unusually",
+  "abnormally", "uncommonly", "rarely", "seldom", "hardly", "scarcely", "barely",
+  "almost", "nearly", "practically", "virtually", "essentially", "basically"
+];
+
+const QUOTES = [
+  "The only way to do great work is to love what you do. If you haven't found it yet, keep looking. Don't settle.",
+  "Success is not final, failure is not fatal: it is the courage to continue that counts.",
+  "The greatest glory in living lies not in never falling, but in rising every time we fall.",
+  "In the end, it's not the years in your life that count. It's the life in your years.",
+  "The way to get started is to quit talking and begin doing. Action is the foundational key to all success.",
+  "Your time is limited, so don't waste it living someone else's life. Be yourself; everyone else is already taken.",
+  "If life were predictable it would cease to be life, and be without flavor. Embrace the uncertainty.",
+  "Life is what happens when you're busy making other plans. Enjoy the journey, not just the destination.",
+  "Spread love everywhere you go. Let no one ever come to you without leaving happier.",
+  "When you reach the end of your rope, tie a knot in it and hang on. Never give up on your dreams.",
+  "Always remember that you are absolutely unique. Just like everyone else. Embrace your individuality.",
+  "The future belongs to those who believe in the beauty of their dreams. Dream big and work hard.",
+  "Tell me and I forget. Teach me and I remember. Involve me and I learn. Experience is the best teacher.",
+  "It is during our darkest moments that we must focus to see the light. Hope is never lost.",
+  "Do not go where the path may lead, go instead where there is no path and leave a trail behind.",
+  "In three words I can sum up everything I've learned about life: it goes on. Keep moving forward.",
+  "No one can make you feel inferior without your consent. Believe in yourself and your abilities.",
+  "If you tell the truth, you don't have to remember anything. Honesty is the best policy.",
+  "A friend is someone who knows all about you and still loves you. Cherish true friendships.",
+  "To live is the rarest thing in the world. Most people exist, that is all. Make your life count."
+];
+
+export function getRandomWords(count: number): string[] {
+  const words: string[] = [];
+  for (let i = 0; i < count; i++) {
+    words.push(COMMON_WORDS[Math.floor(Math.random() * COMMON_WORDS.length)]);
+  }
+  return words;
+}
+
+export function getRandomQuote(): string {
+  return QUOTES[Math.floor(Math.random() * QUOTES.length)];
+}
